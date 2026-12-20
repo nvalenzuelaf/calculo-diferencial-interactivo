@@ -42,7 +42,7 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 .challenge .challenge-solution table{font-size:.88rem}
 .challenge .mathblock{max-width:100%}
 @media(max-width:700px){.challenge{padding:13px}.challenge .challenge-hint>div{padding:0 8px 8px}.challenge .challenge-solution>div{padding:0 8px 10px}.challenge .challenge-solution table{font-size:.78rem}}
-</style><link rel="stylesheet" href="notebook.css"></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
+</style><link rel="stylesheet" href="notebook.css"><link rel="stylesheet" href="study.css"></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="notebook-bar">
   <div class="notebook-top">
     <a class="notebook-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">∂</span><span><small>CÁLCULO DIFERENCIAL E INTEGRAL</small><strong>Apunte interactivo</strong></span></a>
@@ -75,7 +75,38 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 </header>
 <dialog id="note-dialog" class="notebook-dialog"><form id="note-form"><h2>Nota personal</h2><p id="note-context"></p><label for="note-text">Tu anotación</label><textarea id="note-text" rows="5" maxlength="12000" required placeholder="Escribe tu comentario, pregunta o idea."></textarea><div class="dialog-actions"><button id="note-delete" type="button" hidden>Eliminar nota</button><button id="note-cancel" type="button">Cancelar</button><button class="primary-action" type="submit">Guardar nota</button></div></form></dialog>
 <dialog id="notes-dialog" class="notebook-dialog"><div class="notes-heading"><h2>Mis notas</h2><button id="notes-close" aria-label="Cerrar notas">✕</button></div><div id="notes-content"></div></dialog>
-<div class="wrap"><header class="hero" id="inicio"><div class="eyebrow">Cálculo diferencial e integral · Semana 03</div><h1>La derivada en un punto</h1><p class="lead">Apunte interactivo del curso · Semana 3 (páginas 27–46)</p></header><div class="layout"><nav class="nav" aria-label="Índice"><div class="eyebrow">En esta semana</div><div class="nav-progress"><div><strong id="progress-label">0 / 41</strong><span>respondidas correctamente</span></div><progress id="progress-meter" value="0" max="41"></progress></div><a href="#s1" class="">3.1. Definición y primeros pasos</a><a href="#s2" class="sub">3.1.1. Derivabilidad y continuidad</a><a href="#s3" class="sub">3.1.2. Dominios más pequeños y más grandes</a><a href="#s4" class="">3.2. Interpretaciones de la derivada</a><a href="#s5" class="sub">3.2.1. Tasa de cambio instantánea</a><a href="#s6" class="sub">3.2.2. Pendiente de la recta tangente</a><a href="#s7" class="sub">3.2.3. Pendiente de la mejor aproximación afín</a><a href="#s8" class="">3.3. Ejemplos básicos</a><a href="#s9" class="">3.4. Reglas de cálculo</a><a href="#s10" class="">Evaluación de cierre</a><a href="#s11" class="">Apéndice. Derivadas comunes</a><a href="#s12" class="">Desafíos integradores</a></nav><article id="contenido"><p>La derivada de una función es una de las nociones más importantes del cálculo. Intuitivamente, la derivada mide la tasa de cambio instantánea de una función <math display="inline"><mrow><mi>f</mi></mrow></math> en un punto <math display="inline"><mrow><mi>p</mi></mrow></math>: qué tan rápido varía <math display="inline"><mrow><mi>f</mi></mrow></math> cerca de <math display="inline"><mrow><mi>p</mi></mrow></math>. Esta operación ya nos resulta familiar en contextos de física e ingeniería. Por ejemplo:</p>
+<div class="wrap"><header class="hero" id="inicio"><div class="eyebrow">Cálculo diferencial e integral · Semana 03</div><h1>La derivada en un punto</h1><p class="lead">Apunte interactivo del curso · Semana 3 (páginas 27–46)</p></header><div class="layout"><nav class="nav" aria-label="Índice"><div class="eyebrow">En esta semana</div><div class="nav-progress"><div><strong id="progress-label">0 / 41</strong><span>respondidas correctamente</span></div><progress id="progress-meter" value="0" max="41"></progress></div><a href="#mapa-conceptual">Mapa conceptual</a><a href="#s1" class="">3.1. Definición y primeros pasos</a><a href="#s2" class="sub">3.1.1. Derivabilidad y continuidad</a><a href="#s3" class="sub">3.1.2. Dominios más pequeños y más grandes</a><a href="#s4" class="">3.2. Interpretaciones de la derivada</a><a href="#s5" class="sub">3.2.1. Tasa de cambio instantánea</a><a href="#s6" class="sub">3.2.2. Pendiente de la recta tangente</a><a href="#s7" class="sub">3.2.3. Pendiente de la mejor aproximación afín</a><a href="#s8" class="">3.3. Ejemplos básicos</a><a href="#s9" class="">3.4. Reglas de cálculo</a><a href="#s10" class="">Evaluación de cierre</a><a href="#s11" class="">Apéndice. Derivadas comunes</a><a href="#s12" class="">Desafíos integradores</a><a href="#generador">Generador de ejercicios</a></nav><article id="contenido"><section class="study-map" id="mapa-conceptual" aria-labelledby="map-title">
+  <div class="study-heading"><div><h2 id="map-title">Mapa conceptual</h2><p>Selecciona un concepto para explorar su relación con la derivada y volver al apunte.</p></div></div>
+  <div class="map-tree">
+    <button type="button" class="map-root" data-concept="definicion" aria-pressed="true"><span>Definición de derivada</span><small>El límite del cociente incremental</small></button>
+    <div class="map-junction" aria-hidden="true"></div>
+    <div class="map-branches">
+      <div class="map-branch">
+        <span class="map-relation">implica y se preserva</span>
+        <button type="button" data-concept="continuidad" aria-pressed="false">Continuidad <small>Proposición 3.6</small></button>
+        <button type="button" data-concept="local" aria-pressed="false">Carácter local <small>Proposición 3.8</small></button>
+      </div>
+      <div class="map-branch">
+        <span class="map-relation">se interpreta como</span>
+        <button type="button" data-concept="tasa" aria-pressed="false">Tasa instantánea</button>
+        <button type="button" data-concept="tangente" aria-pressed="false">Pendiente tangente</button>
+        <button type="button" data-concept="afin" aria-pressed="false">Mejor aproximación afín</button>
+      </div>
+      <div class="map-branch">
+        <span class="map-relation">se calcula mediante</span>
+        <button type="button" data-concept="linealidad" aria-pressed="false">Linealidad</button>
+        <div class="map-rule-pair"><button type="button" data-concept="producto" aria-pressed="false">Producto</button><button type="button" data-concept="cociente" aria-pressed="false">Cociente</button></div>
+        <div class="map-rule-pair"><button type="button" data-concept="cadena" aria-pressed="false">Cadena</button><button type="button" data-concept="inversa" aria-pressed="false">Inversa</button></div>
+        <button type="button" data-concept="comunes" aria-pressed="false">Derivadas comunes</button>
+      </div>
+    </div>
+  </div>
+  <div class="map-detail" aria-live="polite">
+    <div><span class="eyebrow" id="map-reference">Definición 3.1</span><h3 id="map-node-title">Derivada en un punto</h3><div id="map-description"></div><div id="map-formula" class="map-formula"></div></div>
+    <div class="map-detail-actions"><a class="map-section-link" id="map-section-link" href="#s1">Ir al apunte →</a><a class="map-practice-link" id="map-practice-link" href="#generador">Practicar este tema →</a></div>
+  </div>
+</section>
+<p>La derivada de una función es una de las nociones más importantes del cálculo. Intuitivamente, la derivada mide la tasa de cambio instantánea de una función <math display="inline"><mrow><mi>f</mi></mrow></math> en un punto <math display="inline"><mrow><mi>p</mi></mrow></math>: qué tan rápido varía <math display="inline"><mrow><mi>f</mi></mrow></math> cerca de <math display="inline"><mrow><mi>p</mi></mrow></math>. Esta operación ya nos resulta familiar en contextos de física e ingeniería. Por ejemplo:</p>
 <table>
 <thead>
 <tr>
@@ -895,7 +926,30 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 <p><strong>d) Límite.</strong> Para <math display="inline"><mrow><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math> cercano a <math display="inline"><mrow><mn>0</mn></mrow></math>,</p>
 <div class="mathblock"><math display="block"><mrow><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>sen</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>x</mi><mo>&#x02212;</mo><mn>0</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
 
-<p>Por la definición de derivada, el límite pedido es <math display="inline"><mrow><msup><mi>F</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>.</p></div></details></section><footer>Semana 3 · Cálculo diferencial e integral</footer></article></div></div><script>
+<p>Por la definición de derivada, el límite pedido es <math display="inline"><mrow><msup><mi>F</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>.</p></div></details></section><section class="practice-generator" id="generador" aria-labelledby="generator-title">
+  <div class="study-heading"><div><h2 id="generator-title">Generador de ejercicios</h2><p>Entrena con ejercicios distintos de la semana 3. Elige un tema y un nivel, comprueba tu resultado y consulta las pistas cuando las necesites.</p></div></div>
+  <div class="generator-settings">
+    <label for="generator-topic">Tema<select id="generator-topic"><option value="mixed">Combinados · todos los temas</option><option value="definition">Definición de derivada</option><option value="continuity">Derivabilidad y continuidad</option><option value="geometry">Tasa de cambio, tangente y aproximación afín</option><option value="rules">Linealidad, producto y cociente</option><option value="chain">Regla de la cadena</option><option value="inverse">Derivada de la inversa</option><option value="common">Derivadas comunes</option></select></label>
+    <label for="generator-level">Dificultad<select id="generator-level"><option value="1">Inicial</option><option value="2">Intermedia</option><option value="3">Desafío</option></select></label>
+    <button type="button" id="generator-new" class="primary-action">↻ Nuevo ejercicio</button>
+  </div>
+  <div class="generator-stats" aria-live="polite"><span><strong id="generator-solved">0</strong> resueltos</span><span><strong id="generator-tried">0</strong> intentados</span><span>Racha <strong id="generator-streak">0</strong></span></div>
+  <div class="generator-task">
+    <div class="generator-meta"><span id="generator-tag"></span><span id="generator-difficulty"></span></div>
+    <h3 id="generator-problem-title"></h3>
+    <div id="generator-statement" class="generator-statement"></div>
+    <div class="generator-work"><label for="generator-work">Mi desarrollo (opcional)</label><textarea id="generator-work" rows="3" maxlength="12000" placeholder="Escribe los pasos de tu razonamiento…"></textarea></div>
+    <form id="generator-form" novalidate>
+      <div id="generator-answer"></div>
+      <div class="learning-actions generator-actions"><button type="submit" class="primary-action" id="generator-check">Comprobar</button><button type="button" id="generator-hint">Ver primera pista</button><button type="button" id="generator-solution">Ver solución</button></div>
+    </form>
+    <ol id="generator-hints" class="generator-hints" hidden></ol>
+    <div id="generator-feedback" class="generator-feedback" role="status" aria-live="polite" hidden></div>
+    <div id="generator-explanation" class="generator-explanation" hidden></div>
+  </div>
+  <p class="generator-source">Ejercicios originales con parámetros aleatorios. Algunos modelos se inspiran en los auxiliares 2 y 3 de Cálculo Diferencial e Integral (MA1002, otoño de 2015), disponibles en el <a href="https://drive.google.com/drive/folders/1Kusz20RIGffWyv2s1jSaIR2GENNxHPBW" target="_blank" rel="noopener">archivo histórico del curso</a>. Selección adaptada a la semana 3.</p>
+</section>
+<footer>Semana 3 · Cálculo diferencial e integral</footer></article></div></div><script>
 window.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});const s=document.querySelector('#step'),fn=document.querySelector('#fn'),svg=document.querySelector('#graph'),hv=document.querySelector('#hv'),sl=document.querySelector('#slopes');function draw(){let h=+s.value,p=1,f=fn.value==='square'?x=>x*x:fn.value==='abs'?x=>Math.abs(x):x=>Math.sin(x),d=fn.value==='square'?2:fn.value==='abs'?1:Math.cos(1),m=Math.abs(h)<1e-8?d:(f(p+h)-f(p))/h;hv.textContent=h.toFixed(2);sl.textContent='Pendiente de la secante: '+m.toFixed(3)+' · Pendiente de la tangente: '+d.toFixed(3)+(h===0?' (se muestra el límite)':'');let X=x=>300+x*65,Y=y=>220-y*55,path='';for(let x=-3.8;x<=4.5;x+=.025){let y=Y(f(x));path+=(x===-3.8?'M':'L')+X(x).toFixed(1)+' '+y.toFixed(1)}let line=(slope,color)=>'<line x1="40" y1="'+Y(f(p)+slope*(-4-p))+'" x2="590" y2="'+Y(f(p)+slope*(4.46-p))+'" stroke="'+color+'" stroke-width="2"/>';svg.innerHTML='<defs><clipPath id="clip"><rect width="600" height="280"/></clipPath></defs><g clip-path="url(#clip)"><path d="M0 220H600 M300 0V280" stroke="#cadbd4" fill="none"/>'+line(d,'#497bb5')+line(m,'#c58a39')+'<path d="'+path+'" stroke="#08746c" stroke-width="3" fill="none"/><circle cx="'+X(p)+'" cy="'+Y(f(p))+'" r="5" fill="#173338"/><circle cx="'+X(p+h)+'" cy="'+Y(f(p+h))+'" r="5" fill="#c58a39"/></g>'}s.addEventListener('input',draw);fn.addEventListener('change',draw);draw();document.querySelectorAll('button[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#feedback').textContent=b.dataset.answer==='correct'?'Correcto: las pendientes laterales son −1 y 1.':'Revisa los límites laterales del cociente incremental.'}));});
 </script><script>(() => {
   const ink = '#173338', green = '#08746c', orange = '#d3973c', blue = '#497bb5', purple = '#9a629b';
@@ -1314,4 +1368,4 @@ window.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)re
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
-</script><script src="notebook.js"></script></body></html>
+</script><script src="study.js"></script><script src="notebook.js"></script></body></html>

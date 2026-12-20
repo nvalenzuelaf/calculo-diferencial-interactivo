@@ -8,7 +8,7 @@
   const article = $('contenido');
   const questionList = all('.learning-question', article);
   const detailsList = all('details', article);
-  const controlList = all('input[type="range"], input[type="checkbox"], select', article);
+  const controlList = all('input[type="range"], input[type="checkbox"], select', article).filter(control => !control.closest('#generador'));
   const challenges = all('.challenge', article);
   let annotations = { strokes: [], notes: [] };
   let undoStack = [], redoStack = [];
@@ -31,7 +31,7 @@
     const occurrences = new Map();
     const candidates = all('h2,h3,h4,p,.mathblock,table,figure,.learning-question,summary,li', article);
     for (const element of candidates) {
-      if (element.closest('template,.learning-feedback,.learning-hints,.learning-solution,.figure-controls,.figure-actions,.figure-panel,.appendix-values,.appendix-formulas,.figure-result,.learning-options,.learning-actions') ||
+      if (element.closest('.study-map,.practice-generator,template,.learning-feedback,.learning-hints,.learning-solution,.figure-controls,.figure-actions,.figure-panel,.appendix-values,.appendix-formulas,.figure-result,.learning-options,.learning-actions') ||
           (element.closest('figure,.learning-question,table') && !element.matches('figure,.learning-question,table'))) continue;
       if (element.closest('li') && !element.matches('li')) continue;
       const source = element.textContent.replace(/\s+/g, ' ').trim();
@@ -346,6 +346,7 @@
           solution: !question.querySelector('.learning-solution').hidden
         };
       }),
+      practice: window.week3Practice?.capture(),
       scroll: window.scrollY
     };
   }
@@ -433,6 +434,7 @@
         }
       }
       challenges.forEach((_,index)=>{ $('work-'+index).value=typeof state.work?.[index]==='string'?state.work[index].slice(0,20000):''; });
+      if (state.practice) window.week3Practice?.restore(state.practice);
       renderAnnotations();
       updateProgress();
       if (!location.hash && Number.isFinite(state.scroll) && state.scroll>=0) requestAnimationFrame(()=>window.scrollTo(0,state.scroll));
@@ -485,6 +487,7 @@
     article.addEventListener('change',scheduleSave);
     article.addEventListener('click',scheduleSave);
     article.addEventListener('toggle',scheduleSave,true);
+    article.addEventListener('practicechange',scheduleSave);
     window.addEventListener('scroll',scheduleSave,{passive:true});
     window.addEventListener('pagehide',save);
     save();
