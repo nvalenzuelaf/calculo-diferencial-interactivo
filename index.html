@@ -42,7 +42,7 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 .challenge .challenge-solution table{font-size:.88rem}
 .challenge .mathblock{max-width:100%}
 @media(max-width:700px){.challenge{padding:13px}.challenge .challenge-hint>div{padding:0 8px 8px}.challenge .challenge-solution>div{padding:0 8px 10px}.challenge .challenge-solution table{font-size:.78rem}}
-</style><link rel="stylesheet" href="notebook.css?v=582821e44f"><link rel="stylesheet" href="study.css?v=42df545cf0"></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
+</style><link rel="stylesheet" href="notebook.css?v=b6b1d122e6"><link rel="stylesheet" href="study.css?v=78ade198a0"></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="notebook-bar">
   <div class="notebook-top">
     <a class="notebook-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">∂</span><span><small>CÁLCULO DIFERENCIAL E INTEGRAL</small><strong>Apunte interactivo</strong></span></a>
@@ -80,19 +80,20 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
   <h2 id="clear-title">¿Qué quieres borrar?</h2>
   <p>Puedes limpiar tus anotaciones o reiniciar todos los avances de la semana 3.</p>
   <div class="clear-choices">
-    <div><button id="clear-annotations-confirm" type="button">Borrar anotaciones</button><p>Elimina los trazos y notas personales. Puedes usar Deshacer para recuperarlos.</p></div>
-    <div><button id="clear-session-confirm" class="danger-action" type="button">Borrar sesión completa</button><p>Elimina los trazos, notas, desarrollos, respuestas, pistas reveladas y avances. Si deseas conservarlos, guarda una sesión antes de borrarlos.</p></div>
+    <div><button id="clear-annotations-confirm" type="button">Borrar anotaciones</button><p>Elimina los trazos sobre el apunte y notas personales. Puedes usar Deshacer para recuperarlos.</p></div>
+    <div><button id="clear-session-confirm" class="danger-action" type="button">Borrar sesión completa</button><p>Elimina los trazos, notas, desarrollos a mano y con teclado, respuestas, pistas reveladas y avances. Si deseas conservarlos, guarda una sesión antes de borrarlos.</p></div>
   </div>
   <div class="dialog-actions"><button id="clear-cancel" type="button">Cancelar</button></div>
 </dialog>
 <dialog id="work-dialog" class="notebook-dialog work-dialog" aria-labelledby="work-dialog-title">
   <div class="work-dialog-header"><div><h2 id="work-dialog-title">Mi desarrollo</h2><p id="work-dialog-context"></p></div><button id="work-dialog-close" class="primary-action" type="button">Listo</button></div>
-  <label class="sr-only" for="work-dialog-text">Área de desarrollo ampliada</label>
-  <textarea id="work-dialog-text" placeholder="Escribe tus cálculos, ideas o el desarrollo completo…"></textarea>
+  <div id="work-dialog-body"></div>
   <p class="work-dialog-footer">El desarrollo se guarda automáticamente mientras escribes.</p>
 </dialog>
-<div class="wrap"><header class="hero" id="inicio"><div class="eyebrow">Cálculo diferencial e integral · Semana 03</div><h1>La derivada en un punto</h1><p class="lead">Apunte interactivo del curso · Semana 3 (páginas 27–46)</p></header><div class="layout"><nav class="nav" aria-label="Índice"><div class="eyebrow">En esta semana</div><div class="nav-progress"><div><strong id="progress-label">0 / 41</strong><span>respondidas correctamente</span></div><progress id="progress-meter" value="0" max="41"></progress></div><a href="#mapa-conceptual">Mapa conceptual</a><a href="#s1" class="">3.1. Definición y primeros pasos</a><a href="#s2" class="sub">3.1.1. Derivabilidad y continuidad</a><a href="#s3" class="sub">3.1.2. Dominios más pequeños y más grandes</a><a href="#s4" class="">3.2. Interpretaciones de la derivada</a><a href="#s5" class="sub">3.2.1. Tasa de cambio instantánea</a><a href="#s6" class="sub">3.2.2. Pendiente de la recta tangente</a><a href="#s7" class="sub">3.2.3. Pendiente de la mejor aproximación afín</a><a href="#s8" class="">3.3. Ejemplos básicos</a><a href="#s9" class="">3.4. Reglas de cálculo</a><a href="#s10" class="">Evaluación de cierre</a><a href="#s11" class="">Apéndice. Derivadas comunes</a><a href="#s12" class="">Desafíos integradores</a><a href="#generador">Generador de ejercicios</a></nav><article id="contenido"><section class="study-map" id="mapa-conceptual" aria-labelledby="map-title">
-  <div class="study-heading"><div><h2 id="map-title">Mapa conceptual</h2><p>Selecciona un concepto para explorar su relación con la derivada y volver al apunte.</p></div></div>
+<div class="wrap"><header class="hero" id="inicio"><div class="eyebrow">Cálculo diferencial e integral · Semana 03</div><h1>La derivada en un punto</h1><p class="lead">Apunte interactivo del curso · Semana 3 (páginas 27–46)</p></header><div class="layout"><nav class="nav" aria-label="Índice"><div class="eyebrow">En esta semana</div><div class="nav-progress"><div><strong id="progress-label">0 / 41</strong><span>respondidas correctamente</span></div><progress id="progress-meter" value="0" max="41"></progress></div><a href="#mapa-conceptual">Mapa conceptual</a><a href="#s1" class="">3.1. Definición y primeros pasos</a><a href="#s2" class="sub">3.1.1. Derivabilidad y continuidad</a><a href="#s3" class="sub">3.1.2. Dominios más pequeños y más grandes</a><a href="#s4" class="">3.2. Interpretaciones de la derivada</a><a href="#s5" class="sub">3.2.1. Tasa de cambio instantánea</a><a href="#s6" class="sub">3.2.2. Pendiente de la recta tangente</a><a href="#s7" class="sub">3.2.3. Pendiente de la mejor aproximación afín</a><a href="#s8" class="">3.3. Ejemplos básicos</a><a href="#s9" class="">3.4. Reglas de cálculo</a><a href="#s10" class="">Evaluación de cierre</a><a href="#s11" class="">Apéndice. Derivadas comunes</a><a href="#s12" class="">Desafíos integradores</a><a href="#generador">Generador de ejercicios</a></nav><article id="contenido"><details class="study-map" id="mapa-conceptual" aria-labelledby="map-title">
+  <summary id="map-title">Mapa conceptual</summary>
+  <div class="map-content">
+  <div class="study-heading"><p>Selecciona un concepto para explorar su relación con la derivada y volver al apunte.</p></div>
   <div class="map-tree">
     <button type="button" class="map-root" data-concept="definicion" aria-pressed="true"><span>Definición de derivada</span><small>El límite del cociente incremental</small></button>
     <div class="map-junction" aria-hidden="true"></div>
@@ -121,7 +122,8 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
     <div><span class="eyebrow" id="map-reference">Definición 3.1</span><h3 id="map-node-title">Derivada en un punto</h3><div id="map-description"></div><div id="map-formula" class="map-formula"></div></div>
     <div class="map-detail-actions"><a class="map-section-link" id="map-section-link" href="#s1">Ir al apunte →</a><a class="map-practice-link" id="map-practice-link" href="#generador">Practicar este tema →</a></div>
   </div>
-</section>
+  </div>
+</details>
 <p>La derivada de una función es una de las nociones más importantes del cálculo. Intuitivamente, la derivada mide la tasa de cambio instantánea de una función <math display="inline"><mrow><mi>f</mi></mrow></math> en un punto <math display="inline"><mrow><mi>p</mi></mrow></math>: qué tan rápido varía <math display="inline"><mrow><mi>f</mi></mrow></math> cerca de <math display="inline"><mrow><mi>p</mi></mrow></math>. Esta operación ya nos resulta familiar en contextos de física e ingeniería. Por ejemplo:</p>
 <table>
 <thead>
@@ -1384,4 +1386,4 @@ window.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)re
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
-</script><script src="study.js?v=44a5e4dec9"></script><script src="notebook.js?v=e561869f60"></script></body></html>
+</script><script src="study.js?v=b9c0164c49"></script><script src="notebook.js?v=6d08891bc2"></script></body></html>

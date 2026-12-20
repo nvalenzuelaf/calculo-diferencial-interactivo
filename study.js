@@ -291,6 +291,7 @@
     state={family:family.id,seed,topic,level,value:'',work:'',hints:0,solution:false,attempted:false,solved:false,feedback:''};
     exercise=next;
     render();
+    section.dispatchEvent(new Event('practiceexercisechange',{bubbles:true}));
     notifyChange();
   }
   function setFeedback(status, content) {

@@ -7,7 +7,7 @@
   const SVG = 'http://www.w3.org/2000/svg';
   const article = $('contenido');
   const questionList = all('.learning-question', article);
-  const detailsList = all('details', article);
+  const detailsList = all('details:not(#mapa-conceptual)', article);
   const controlList = all('input[type="range"], input[type="checkbox"], select', article).filter(control => !control.closest('#generador'));
   const challenges = all('.challenge', article);
   let annotations = { strokes: [], notes: [] };
@@ -15,6 +15,7 @@
   let activeTool = 'read', currentStroke = null, editingNote = null, editingBlock = null;
   let applying = false, saveTimer = 0, storageAvailable = true;
   let initialState = null, expandedWork = null;
+  const workEditors = new Map();
   const blocks = new Map();
   const contexts = new Map();
   let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -190,7 +191,7 @@
   }
 
   article.addEventListener('pointerdown', event => {
-    if (activeTool === 'read' || !event.isPrimary || event.button !== 0 || event.target.closest('button,input,textarea,select,label,a')) return;
+    if (activeTool === 'read' || !event.isPrimary || event.button !== 0 || event.target.closest('button,input,textarea,select,label,a,.work-editor')) return;
     const element = event.target.closest('[data-annotation-block]');
     if (!element) return;
     const id = element.dataset.annotationBlock;
@@ -314,6 +315,185 @@
   $('theme-toggle').addEventListener('click', () => { setTheme(!dark); scheduleSave(); });
   $('reading-toggle').addEventListener('click', () => { setReading(!document.body.classList.contains('reading-only')); scheduleSave(); });
 
+  function createWorkEditor(textarea) {
+    const editor = document.createElement('div');
+    editor.className = 'work-editor';
+    editor.innerHTML = `
+      <div class="work-modes" role="group" aria-label="Forma de escribir el desarrollo">
+        <button type="button" data-work-mode="text" aria-pressed="true">⌨ Teclado</button>
+        <button type="button" data-work-mode="ink" aria-pressed="false">✎ A mano</button>
+      </div>
+      <div class="work-paper-panel" hidden>
+        <div class="work-ink-tools" role="toolbar" aria-label="Herramientas de escritura a mano">
+          <button type="button" data-ink-tool="pen" aria-pressed="true">✎ Lápiz</button>
+          <button type="button" data-ink-tool="erase" aria-pressed="false">⌫ Goma</button>
+          <label class="work-ink-color">Tinta <select aria-label="Color de la tinta"><option value="ink">Normal</option><option value="blue">Azul</option><option value="red">Rojo</option><option value="green">Verde</option></select></label>
+          <button type="button" data-ink-action="undo" title="Deshacer trazo" aria-label="Deshacer trazo">↶</button>
+          <button type="button" data-ink-action="redo" title="Rehacer trazo" aria-label="Rehacer trazo">↷</button>
+          <button type="button" data-ink-action="clear">Limpiar hoja</button>
+        </div>
+        <div class="work-paper-frame"></div>
+        <div class="work-paper-footer"><span>Escribe con el lápiz digital, el dedo o el ratón.</span><button type="button" data-ink-action="more">＋ Más espacio</button></div>
+      </div>`;
+    textarea.before(editor);
+    editor.insertBefore(textarea, editor.querySelector('.work-paper-panel'));
+    const panel = editor.querySelector('.work-paper-panel');
+    const paper = svgElement('svg',{class:'work-paper',role:'img',tabindex:'0','aria-label':'Hoja cuadriculada para escribir y dibujar a mano'});
+    const gridId = 'work-grid-' + textarea.id;
+    const defs = svgElement('defs',{});
+    const grid = svgElement('pattern',{id:gridId,width:25,height:25,patternUnits:'userSpaceOnUse'});
+    grid.append(svgElement('path',{class:'work-grid-line',d:'M25 0 H0 V25',fill:'none','stroke-width':'0.8'}));
+    defs.append(grid);
+    const background = svgElement('rect',{width:1000,fill:`url(#${gridId})`});
+    const inkLayer = svgElement('g',{});
+    paper.append(defs,background,inkLayer);
+    panel.querySelector('.work-paper-frame').append(paper);
+
+    const colors = ['ink','blue','red','green'];
+    const color = panel.querySelector('select');
+    const action = name => panel.querySelector(`[data-ink-action="${name}"]`);
+    let mode = 'text', tool = 'pen', height = 550, strokes = [], undo = [], redo = [];
+    let gesture = null;
+
+    function setMode(value) {
+      mode = value === 'ink' ? 'ink' : 'text';
+      textarea.hidden = mode === 'ink';
+      panel.hidden = mode !== 'ink';
+      for (const button of all('[data-work-mode]',editor)) button.setAttribute('aria-pressed',String(button.dataset.workMode===mode));
+    }
+    function setTool(value) {
+      tool = value;
+      paper.dataset.inkTool = tool;
+      for (const button of all('[data-ink-tool]',panel)) button.setAttribute('aria-pressed',String(button.dataset.inkTool===tool));
+    }
+    function setHeight(value) {
+      height = value;
+      paper.setAttribute('viewBox',`0 0 1000 ${height}`);
+      paper.setAttribute('width','1000');
+      paper.setAttribute('height',String(height));
+      background.setAttribute('height',String(height));
+      action('more').disabled = height >= 12550;
+    }
+    function pathData(points) {
+      const path = points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
+      return points.length===1 ? path+' l .01 .01' : path;
+    }
+    function inkPath(stroke) {
+      return svgElement('path',{d:pathData(stroke.points),'data-ink-color':stroke.color,fill:'none','stroke-width':'2.5','stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});
+    }
+    function render() {
+      inkLayer.replaceChildren(...strokes.map(inkPath));
+      action('undo').disabled = !undo.length;
+      action('redo').disabled = !redo.length;
+      action('clear').disabled = !strokes.length;
+      editor.classList.toggle('has-ink',strokes.length>0);
+    }
+    function remember(before) {
+      undo.push(before);
+      if (undo.length>40) undo.shift();
+      redo=[];
+      render();
+      scheduleSave();
+    }
+    function point(event) {
+      const rect = paper.getBoundingClientRect();
+      return {x:Math.round(Math.max(0,Math.min(1000,(event.clientX-rect.left)*1000/rect.width))),
+        y:Math.round(Math.max(0,Math.min(height,(event.clientY-rect.top)*height/rect.height)))};
+    }
+    function eraseAt(point) {
+      const radius = 10 * 1000 / paper.getBoundingClientRect().width;
+      let index = -1, nearest = radius;
+      strokes.forEach((stroke,i)=>{
+        const distance = distanceToStroke(stroke,point,{width:1,height:1});
+        if (distance<=nearest) { index=i; nearest=distance; }
+      });
+      if (index>=0) {
+        strokes=strokes.filter((_,i)=>i!==index);
+        render();
+      }
+    }
+    paper.addEventListener('pointerdown',event=>{
+      if (gesture || !event.isPrimary || (event.button!==0 && event.button!==5)) return;
+      event.preventDefault(); event.stopPropagation();
+      paper.focus({preventScroll:true});
+      paper.setPointerCapture(event.pointerId);
+      const start = point(event);
+      const erasing = tool==='erase' || event.button===5 || (event.buttons&32)!==0;
+      gesture = {id:event.pointerId,before:strokes,erasing};
+      if (erasing) eraseAt(start);
+      else {
+        gesture.stroke={color:color.value,points:[start]};
+        gesture.path=inkPath(gesture.stroke);
+        inkLayer.append(gesture.path);
+      }
+    });
+    paper.addEventListener('pointermove',event=>{
+      if (gesture?.id!==event.pointerId) return;
+      event.stopPropagation();
+      const events = event.getCoalescedEvents?.();
+      for (const sample of events?.length ? events : [event]) {
+        const next=point(sample);
+        if (gesture.erasing) eraseAt(next);
+        else {
+          const points=gesture.stroke.points, last=points.at(-1);
+          if (Math.hypot(next.x-last.x,next.y-last.y)>=1.5) points.push(next);
+        }
+      }
+      if (!gesture.erasing) gesture.path.setAttribute('d',pathData(gesture.stroke.points));
+    });
+    function finish(event) {
+      if (gesture?.id!==event.pointerId) return;
+      event.stopPropagation();
+      const {before,stroke}=gesture;
+      gesture=null;
+      if (stroke) strokes=[...strokes,stroke];
+      if (strokes!==before) remember(before);
+    }
+    for (const name of ['pointerup','pointercancel','lostpointercapture']) paper.addEventListener(name,finish);
+
+    for (const button of all('[data-work-mode]',editor)) button.addEventListener('click',()=>{
+      setMode(button.dataset.workMode);
+      if (mode==='ink' && activeTool!=='read') chooseTool('read');
+      scheduleSave();
+    });
+    for (const button of all('[data-ink-tool]',panel)) button.addEventListener('click',()=>setTool(button.dataset.inkTool));
+    action('undo').addEventListener('click',()=>{
+      if (!undo.length) return;
+      redo.push(strokes); strokes=undo.pop(); render(); scheduleSave();
+    });
+    action('redo').addEventListener('click',()=>{
+      if (!redo.length) return;
+      undo.push(strokes); strokes=redo.pop(); render(); scheduleSave();
+    });
+    action('clear').addEventListener('click',()=>{
+      if (!strokes.length) return;
+      const before=strokes; strokes=[]; remember(before);
+    });
+    action('more').addEventListener('click',()=>{setHeight(Math.min(height+400,12550));scheduleSave();});
+    editor.addEventListener('keydown',event=>{
+      if ((event.ctrlKey||event.metaKey) && event.key.toLowerCase()==='z' && !event.target.closest('textarea,input,select')) {
+        event.preventDefault(); event.stopPropagation(); action(event.shiftKey?'redo':'undo').click();
+      }
+    });
+    textarea.addEventListener('input',()=>{
+      editor.classList.toggle('has-text',Boolean(textarea.value));
+      scheduleSave();
+    });
+    function restore(saved) {
+      setHeight(Number.isInteger(saved?.height) ? Math.max(550,Math.min(12550,saved.height)) : 550);
+      strokes = Array.isArray(saved?.strokes) ? saved.strokes.filter(stroke=>
+        stroke && colors.includes(stroke.color) && Array.isArray(stroke.points) && stroke.points.length>0 &&
+        stroke.points.every(p=>p && Number.isFinite(p.x) && Number.isFinite(p.y) && p.x>=0 && p.x<=1000 && p.y>=0 && p.y<=height)
+      ) : [];
+      undo=[]; redo=[]; gesture=null;
+      editor.classList.toggle('has-text',Boolean(textarea.value));
+      setTool('pen'); setMode(saved?.mode); render();
+    }
+    restore();
+    return {element:editor,textarea,capture:()=>({mode,height,strokes}),restore,
+      focus:()=>mode==='ink'?paper.focus({preventScroll:true}):textarea.focus({preventScroll:true})};
+  }
+
   function setupWork() {
     challenges.forEach((challenge,index) => {
       const wrapper = document.createElement('div');
@@ -341,25 +521,23 @@
       expand.setAttribute('aria-label','Ampliar área de desarrollo');
       label.before(heading);
       heading.append(label,expand);
+      textarea.setAttribute('aria-label',label.textContent);
+      const work = createWorkEditor(textarea);
+      workEditors.set(textarea.id,work);
       expand.addEventListener('click',() => {
-        expandedWork=textarea;
+        expandedWork={work,wrapper};
         const context=textarea.closest('.challenge')?.querySelector('h3')?.textContent ||
           $('generator-problem-title').textContent || 'Ejercicio aleatorio';
         $('work-dialog-context').textContent=context;
-        $('work-dialog-text').value=textarea.value;
-        $('work-dialog-text').maxLength=textarea.maxLength;
+        $('work-dialog-body').append(work.element);
         $('work-dialog').showModal();
-        $('work-dialog-text').focus();
+        work.focus();
       });
     }
   }
-  $('work-dialog-text').addEventListener('input',() => {
-    if (!expandedWork) return;
-    expandedWork.value=$('work-dialog-text').value;
-    expandedWork.dispatchEvent(new Event('input',{bubbles:true}));
-  });
   $('work-dialog-close').addEventListener('click',() => $('work-dialog').close());
   $('work-dialog').addEventListener('close',() => {
+    if (expandedWork) expandedWork.wrapper.append(expandedWork.work.element);
     expandedWork=null;
     save();
   });
@@ -396,9 +574,11 @@
       version: VERSION, week: 3, savedAt: new Date().toISOString(),
       dark, reading: document.body.classList.contains('reading-only'),
       annotations: copy(annotations),
+      mapOpen: $('mapa-conceptual').open,
       details: detailsList.map(detail => detail.open),
       controls: controlList.map(control => control.type === 'checkbox' ? control.checked : control.value),
       work: challenges.map((_,index) => $('work-'+index).value),
+      handwriting: Object.fromEntries([...workEditors].map(([id,work])=>[id,work.capture()])),
       questions: questionList.map(question => {
         const feedback = question.querySelector('.learning-feedback');
         return {
@@ -480,6 +660,7 @@
         if (saved.solution) q.querySelector('[data-solution]').click();
       }
       detailsList.forEach((detail,index) => { if (typeof state.details?.[index] === 'boolean') detail.open = state.details[index]; });
+      $('mapa-conceptual').open = state.mapOpen === true;
       // Select functions before setting their ranges: a function change resets its controls.
       for (let i=0;i<controlList.length;i++) {
         const control = controlList[i], value = state.controls?.[i];
@@ -497,6 +678,7 @@
       }
       challenges.forEach((_,index)=>{ $('work-'+index).value=typeof state.work?.[index]==='string'?state.work[index].slice(0,20000):''; });
       if (state.practice) window.week3Practice?.restore(state.practice);
+      for (const [id,work] of workEditors) work.restore(state.handwriting?.[id]);
       renderAnnotations();
       updateProgress();
       if (!location.hash && Number.isFinite(state.scroll) && state.scroll>=0) requestAnimationFrame(()=>window.scrollTo(0,state.scroll));
@@ -551,6 +733,11 @@
     article.addEventListener('click',scheduleSave);
     article.addEventListener('toggle',scheduleSave,true);
     article.addEventListener('practicechange',scheduleSave);
+    article.addEventListener('practiceexercisechange',()=>{
+      const work=workEditors.get('generator-work');
+      work.restore({mode:work.capture().mode});
+      scheduleSave();
+    });
     window.addEventListener('scroll',scheduleSave,{passive:true});
     window.addEventListener('pagehide',save);
     save();
