@@ -384,6 +384,10 @@
 
   window.week3Practice = {
     capture:()=>({...state, stats:{...stats}}),
+    reset:()=>{
+      stats.solved=0;stats.tried=0;stats.streak=0;
+      create('mixed',1);
+    },
     restore:saved=>{
       if(!saved||typeof saved!=='object')return;
       const family=families.find(item=>item.id===saved.family);

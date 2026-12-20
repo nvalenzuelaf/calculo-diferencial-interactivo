@@ -14,6 +14,7 @@
   let undoStack = [], redoStack = [];
   let activeTool = 'read', currentStroke = null, editingNote = null, editingBlock = null;
   let applying = false, saveTimer = 0, storageAvailable = true;
+  let initialState = null, expandedWork = null;
   const blocks = new Map();
   const contexts = new Map();
   let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -320,7 +321,7 @@
       const label = document.createElement('label');
       const textarea = document.createElement('textarea');
       textarea.id = 'work-' + index;
-      textarea.rows = 3;
+      textarea.rows = 7;
       textarea.maxLength = 20000;
       textarea.placeholder = 'Escribe tu desarrollo, dudas o ideas…';
       label.htmlFor = textarea.id;
@@ -328,7 +329,68 @@
       wrapper.append(label,textarea);
       challenge.insertBefore(wrapper, challenge.querySelector('.challenge-hint'));
     });
+    for (const textarea of all('.student-work textarea,.generator-work textarea',article)) {
+      const wrapper = textarea.parentElement;
+      const label = wrapper.querySelector('label');
+      const heading = document.createElement('div');
+      heading.className = 'work-heading';
+      const expand = document.createElement('button');
+      expand.type = 'button';
+      expand.className = 'expand-work';
+      expand.textContent = '⤢ Ampliar';
+      expand.setAttribute('aria-label','Ampliar área de desarrollo');
+      label.before(heading);
+      heading.append(label,expand);
+      expand.addEventListener('click',() => {
+        expandedWork=textarea;
+        const context=textarea.closest('.challenge')?.querySelector('h3')?.textContent ||
+          $('generator-problem-title').textContent || 'Ejercicio aleatorio';
+        $('work-dialog-context').textContent=context;
+        $('work-dialog-text').value=textarea.value;
+        $('work-dialog-text').maxLength=textarea.maxLength;
+        $('work-dialog').showModal();
+        $('work-dialog-text').focus();
+      });
+    }
   }
+  $('work-dialog-text').addEventListener('input',() => {
+    if (!expandedWork) return;
+    expandedWork.value=$('work-dialog-text').value;
+    expandedWork.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  $('work-dialog-close').addEventListener('click',() => $('work-dialog').close());
+  $('work-dialog').addEventListener('close',() => {
+    expandedWork=null;
+    save();
+  });
+
+  $('clear-page').addEventListener('click',() => $('clear-dialog').showModal());
+  $('clear-cancel').addEventListener('click',() => $('clear-dialog').close());
+  $('clear-annotations-confirm').addEventListener('click',() => {
+    $('clear-dialog').close();
+    if (annotations.strokes.length || annotations.notes.length) {
+      mutateAnnotations(() => { annotations={strokes:[],notes:[]}; });
+      toggleAnnotations(false);
+    }
+    save();
+    if(storageAvailable) $('save-status').textContent='✓ Anotaciones borradas';
+  });
+  $('clear-session-confirm').addEventListener('click',() => {
+    $('clear-dialog').close();
+    if (!initialState) return;
+    const fresh = copy(initialState);
+    fresh.dark = dark;
+    fresh.reading = document.body.classList.contains('reading-only');
+    fresh.scroll = window.scrollY;
+    currentStroke = null;
+    applyState(fresh);
+    window.week3Practice?.reset();
+    $('feedback').textContent='';
+    chooseTool('read');
+    toggleAnnotations(false);
+    save();
+    if(storageAvailable) $('save-status').textContent='✓ Sesión reiniciada';
+  });
   function capture() {
     return {
       version: VERSION, week: 3, savedAt: new Date().toISOString(),
@@ -471,7 +533,7 @@
       event.preventDefault();
       event.shiftKey?redo():undo();
     }
-    if (event.key==='Escape' && !$('note-dialog').open && !$('notes-dialog').open) chooseTool('read');
+    if (event.key==='Escape' && !document.querySelector('dialog[open]')) chooseTool('read');
   });
 
   function mount() {
@@ -479,6 +541,7 @@
     setupWork();
     chooseTool('read');
     setTheme(dark);
+    initialState = capture();
     try {
       const saved=localStorage.getItem(STORAGE_KEY);
       if (saved) applyState(JSON.parse(saved));

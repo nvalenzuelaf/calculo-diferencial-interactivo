@@ -43,7 +43,7 @@
 .generator-work{margin:15px 0}
 .generator-work label,.generator-number label{font-size:.85rem;font-weight:700;display:block;color:var(--teal-text);margin-bottom:6px}
 .generator-work textarea,.generator-number input{font:inherit;max-width:100%;border:1px solid var(--control-border);border-radius:7px;padding:10px;background:var(--surface);color:var(--ink)}
-.generator-work textarea{width:100%;font-size:.9rem;resize:vertical}
+.generator-work textarea{width:100%;min-height:220px;font:inherit;font-size:1rem;line-height:1.75;padding:15px 16px;resize:vertical;border-radius:9px}
 .generator-number input{width:220px}
 .generator-number small{display:block;font-size:.78rem;color:var(--muted)}
 .generator-options{display:grid;gap:7px}
@@ -70,3 +70,5 @@ html.dark .generator-feedback[data-state=incorrect]{background:#49362b;color:#ff
 @media(max-width:830px){.map-branches{gap:7px;grid-template-columns:1fr 1fr 1.25fr}.map-branch{padding:14px 6px 6px}.map-tree button{padding:8px 5px;font-size:.78rem}.map-rule-pair{grid-template-columns:1fr}.map-detail{grid-template-columns:1fr}.map-detail-actions{flex-direction:row;flex-wrap:wrap}.generator-settings{grid-template-columns:1fr 1fr}.generator-settings button{grid-column:1/-1}}
 @media(max-width:560px){.study-map,.practice-generator{padding:12px}.map-branches{display:block}.map-branches:before,.map-junction{display:none}.map-branch{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.map-branch:before{display:none}.map-relation{grid-column:1/-1;text-align:left;padding:2px 4px}.map-rule-pair{display:contents}.map-tree button small{font-size:.65rem}.map-detail-actions a{white-space:normal}.generator-settings{grid-template-columns:1fr}.generator-settings button{grid-column:auto}.generator-task{padding:12px}.study-heading h2{font-size:1.5rem}}
 @media print{.generator-settings,.generator-actions,.map-detail-actions{display:none!important}}
+
+@media(max-width:700px){.generator-work textarea{min-height:175px;padding:12px}}
