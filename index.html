@@ -42,7 +42,7 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 .challenge .challenge-solution table{font-size:.88rem}
 .challenge .mathblock{max-width:100%}
 @media(max-width:700px){.challenge{padding:13px}.challenge .challenge-hint>div{padding:0 8px 8px}.challenge .challenge-solution>div{padding:0 8px 10px}.challenge .challenge-solution table{font-size:.78rem}}
-</style><link rel="stylesheet" href="notebook.css?v=983434d622"><link rel="stylesheet" href="study.css?v=78ade198a0"></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
+</style><link rel="stylesheet" href="notebook.css?v=3712304013"><link rel="stylesheet" href="study.css?v=78ade198a0"></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="notebook-bar">
   <div class="notebook-top">
     <a class="notebook-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">∂</span><span><small>CÁLCULO DIFERENCIAL E INTEGRAL</small><strong>Apunte interactivo</strong></span></a>
@@ -93,7 +93,7 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 <div class="wrap"><header class="hero" id="inicio"><div class="eyebrow">Cálculo diferencial e integral · Semana 03</div><h1>La derivada en un punto</h1><p class="lead">Apunte interactivo del curso · Semana 3 (páginas 27–46)</p></header><nav class="week-navigation" aria-label="Navegación entre semanas">
   <a href="semana-2/" rel="prev"><strong>← Semana 2</strong><small>Próximamente</small></a>
   <span class="current-week" aria-current="page"><strong>Semana 3</strong><small>Semana actual</small></span>
-  <a href="semana-4/" rel="next"><strong>Semana 4 →</strong><small>Próximamente</small></a>
+  <a href="semana-4/" rel="next"><strong>Semana 4 →</strong><small>Aplicaciones de la derivabilidad</small></a>
 </nav><div class="layout"><nav class="nav" aria-label="Índice"><div class="eyebrow">En esta semana</div><div class="nav-progress"><div><strong id="progress-label">0 / 41</strong><span>respondidas correctamente</span></div><progress id="progress-meter" value="0" max="41"></progress></div><a href="#mapa-conceptual">Mapa conceptual</a><a href="#s1" class="">3.1. Definición y primeros pasos</a><a href="#s2" class="sub">3.1.1. Derivabilidad y continuidad</a><a href="#s3" class="sub">3.1.2. Dominios más pequeños y más grandes</a><a href="#s4" class="">3.2. Interpretaciones de la derivada</a><a href="#s5" class="sub">3.2.1. Tasa de cambio instantánea</a><a href="#s6" class="sub">3.2.2. Pendiente de la recta tangente</a><a href="#s7" class="sub">3.2.3. Pendiente de la mejor aproximación afín</a><a href="#s8" class="">3.3. Ejemplos básicos</a><a href="#s9" class="">3.4. Reglas de cálculo</a><a href="#s10" class="">Evaluación de cierre</a><a href="#s11" class="">Apéndice. Derivadas comunes</a><a href="#s12" class="">Desafíos integradores</a><a href="#generador">Generador de ejercicios</a></nav><article id="contenido"><details class="study-map" id="mapa-conceptual" aria-labelledby="map-title">
   <summary id="map-title">Mapa conceptual</summary>
   <div class="map-content">
@@ -974,7 +974,7 @@ body{background:#f7f9f7}article{font-size:16px;line-height:1.75} article h2,arti
 <nav class="week-navigation" aria-label="Navegación entre semanas">
   <a href="semana-2/" rel="prev"><strong>← Semana 2</strong><small>Próximamente</small></a>
   <span class="current-week" aria-current="page"><strong>Semana 3</strong><small>Semana actual</small></span>
-  <a href="semana-4/" rel="next"><strong>Semana 4 →</strong><small>Próximamente</small></a>
+  <a href="semana-4/" rel="next"><strong>Semana 4 →</strong><small>Aplicaciones de la derivabilidad</small></a>
 </nav><footer>Semana 3 · Cálculo diferencial e integral</footer></article></div></div><script>
 window.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});const s=document.querySelector('#step'),fn=document.querySelector('#fn'),svg=document.querySelector('#graph'),hv=document.querySelector('#hv'),sl=document.querySelector('#slopes');function draw(){let h=+s.value,p=1,f=fn.value==='square'?x=>x*x:fn.value==='abs'?x=>Math.abs(x):x=>Math.sin(x),d=fn.value==='square'?2:fn.value==='abs'?1:Math.cos(1),m=Math.abs(h)<1e-8?d:(f(p+h)-f(p))/h;hv.textContent=h.toFixed(2);sl.textContent='Pendiente de la secante: '+m.toFixed(3)+' · Pendiente de la tangente: '+d.toFixed(3)+(h===0?' (se muestra el límite)':'');let X=x=>300+x*65,Y=y=>220-y*55,path='';for(let x=-3.8;x<=4.5;x+=.025){let y=Y(f(x));path+=(x===-3.8?'M':'L')+X(x).toFixed(1)+' '+y.toFixed(1)}let line=(slope,color)=>'<line x1="40" y1="'+Y(f(p)+slope*(-4-p))+'" x2="590" y2="'+Y(f(p)+slope*(4.46-p))+'" stroke="'+color+'" stroke-width="2"/>';svg.innerHTML='<defs><clipPath id="clip"><rect width="600" height="280"/></clipPath></defs><g clip-path="url(#clip)"><path d="M0 220H600 M300 0V280" stroke="#cadbd4" fill="none"/>'+line(d,'#497bb5')+line(m,'#c58a39')+'<path d="'+path+'" stroke="#08746c" stroke-width="3" fill="none"/><circle cx="'+X(p)+'" cy="'+Y(f(p))+'" r="5" fill="#173338"/><circle cx="'+X(p+h)+'" cy="'+Y(f(p+h))+'" r="5" fill="#c58a39"/></g>'}s.addEventListener('input',draw);fn.addEventListener('change',draw);draw();document.querySelectorAll('button[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#feedback').textContent=b.dataset.answer==='correct'?'Correcto: las pendientes laterales son −1 y 1.':'Revisa los límites laterales del cociente incremental.'}));});
 </script><script>(() => {
@@ -1394,4 +1394,4 @@ window.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)re
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
-</script><script src="study.js?v=b9c0164c49"></script><script src="notebook.js?v=6d08891bc2"></script></body></html>
+</script><script src="study.js?v=b9c0164c49"></script><script src="notebook.js?v=d3fb0d5d64"></script></body></html>

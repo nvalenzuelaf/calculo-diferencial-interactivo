@@ -2,7 +2,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const STORAGE_KEY = 'calculo-diferencial:semana-3:cuaderno:v1';
+  const WEEK = Number(document.documentElement.dataset.week || 3);
+  const STORAGE_KEY = `calculo-diferencial:semana-${WEEK}:cuaderno:v1`;
+  const practice = window[`week${WEEK}Practice`];
   const VERSION = 1;
   const SVG = 'http://www.w3.org/2000/svg';
   const article = $('contenido');
@@ -562,8 +564,8 @@
     fresh.scroll = window.scrollY;
     currentStroke = null;
     applyState(fresh);
-    window.week3Practice?.reset();
-    $('feedback').textContent='';
+    practice?.reset();
+    if ($('feedback')) $('feedback').textContent='';
     chooseTool('read');
     toggleAnnotations(false);
     save();
@@ -571,7 +573,7 @@
   });
   function capture() {
     return {
-      version: VERSION, week: 3, savedAt: new Date().toISOString(),
+      version: VERSION, week: WEEK, savedAt: new Date().toISOString(),
       dark, reading: document.body.classList.contains('reading-only'),
       annotations: copy(annotations),
       mapOpen: $('mapa-conceptual').open,
@@ -588,7 +590,7 @@
           solution: !question.querySelector('.learning-solution').hidden
         };
       }),
-      practice: window.week3Practice?.capture(),
+      practice: practice?.capture(),
       scroll: window.scrollY
     };
   }
@@ -639,7 +641,7 @@
     return clean;
   }
   function applyState(state) {
-    if (!state || state.version !== VERSION || state.week !== 3) throw new Error('El archivo no corresponde a una sesión de la semana 3.');
+    if (!state || state.version !== VERSION || state.week !== WEEK) throw new Error(`El archivo no corresponde a una sesión de la semana ${WEEK}.`);
     applying = true;
     try {
       annotations = validatedAnnotations(state.annotations);
@@ -677,7 +679,7 @@
         }
       }
       challenges.forEach((_,index)=>{ $('work-'+index).value=typeof state.work?.[index]==='string'?state.work[index].slice(0,20000):''; });
-      if (state.practice) window.week3Practice?.restore(state.practice);
+      if (state.practice) practice?.restore(state.practice);
       for (const [id,work] of workEditors) work.restore(state.handwriting?.[id]);
       renderAnnotations();
       updateProgress();
@@ -689,7 +691,7 @@
     const file = new Blob([JSON.stringify(capture(),null,2)],{type:'application/json'});
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
-    link.href=url; link.download='calculo-semana-3-sesion.json';
+    link.href=url; link.download=`calculo-semana-${WEEK}-sesion.json`;
     document.body.append(link); link.click(); link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   });
@@ -700,7 +702,7 @@
     try {
       if (file.size>20*1024*1024) throw new Error('El archivo es demasiado grande.');
       const state=JSON.parse(await file.text());
-      if (!state || state.version!==VERSION || state.week!==3) throw new Error('El archivo no corresponde a una sesión de la semana 3.');
+      if (!state || state.version!==VERSION || state.week!==WEEK) throw new Error(`El archivo no corresponde a una sesión de la semana ${WEEK}.`);
       applyState(state);
       save();
       $('save-status').textContent=storageAvailable?'✓ Sesión cargada y guardada':'Sesión cargada · descarga para conservarla';

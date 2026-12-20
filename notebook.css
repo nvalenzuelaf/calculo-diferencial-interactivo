@@ -93,6 +93,7 @@ html.dark a,html.dark summary,html.dark .card>h4,html.dark .eyebrow { color:var(
 html.dark .card,html.dark details,html.dark table,html.dark .learning-question,html.dark .figure-control,html.dark .figure-panel,html.dark .figure-result,html.dark .appendix-formulas>div,html.dark .appendix-values>div,html.dark .appendix-actions label,html.dark .challenge,html.dark .plot { background:var(--surface); border-color:var(--border); color:var(--ink); }
 html.dark .explore,html.dark .interactive-figure,html.dark .learning-activity { background:var(--surface-raised); border-color:var(--border); }
 html.dark button,html.dark select,html.dark .learning-number input { background:var(--control); border-color:var(--control-border); color:var(--ink); }
+html.dark .figure-actions button:hover { background:var(--surface-raised); color:var(--ink); }
 html.dark .notebook-bar button[aria-pressed=true],html.dark .primary-action,html.dark .learning-actions [data-check] { color:white;background:var(--teal);border-color:var(--teal); }
 html.dark .learning-option:has(input:checked) { background:#294d40;border-color:#7bdbc6; }
 html.dark .learning-type { background:#335c4e;color:#9ee6cf; }
